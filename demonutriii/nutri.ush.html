@@ -1,0 +1,540 @@
+
+Lucho nutri · HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081C36">
+<title>Lic. Lucho Nutri — Nutrición Deportiva en Ushuaia</title>
+<meta name="description" content="Nutrición deportiva de precisión en el fin del mundo. Planes para trail running, montaña y alto rendimiento en Ushuaia, Tierra del Fuego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul-abismo:#081C36;     /* fondo profundo */
+  --azul-canal:#0F2D52;      /* paneles */
+  --azul-glaciar:#7FC4E8;    /* acento hielo */
+  --blanco:#FFFFFF;
+  --bruma:#EAF2F8;           /* fondo claro */
+  --tinta:#13283F;           /* texto sobre claro */
+  --gris-niebla:#9DB2C4;     /* texto secundario sobre oscuro */
+  --linea:rgba(127,196,232,.25);
+  --radius:14px;
+  --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--bruma);
+  color:var(--tinta);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--azul-glaciar);color:var(--azul-abismo)}
+ 
+h1,h2,h3{
+  font-family:'Archivo',sans-serif;
+  font-variation-settings:'wdth' 118;
+  letter-spacing:-.01em;
+  line-height:1.08;
+}
+.eyebrow{
+  font-family:'Archivo',sans-serif;
+  font-variation-settings:'wdth' 80;
+  font-weight:600;
+  font-size:.72rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--azul-glaciar);
+  display:flex;align-items:center;gap:.9rem;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--azul-glaciar);opacity:.7}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+ 
+a{color:inherit}
+:focus-visible{outline:2px solid var(--azul-glaciar);outline-offset:3px;border-radius:4px}
+ 
+/* ---------- NAV ---------- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  background:rgba(8,28,54,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--linea);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 120;
+  font-weight:700;font-size:1.02rem;color:var(--blanco);
+  text-decoration:none;letter-spacing:.02em;display:flex;align-items:baseline;gap:.55rem;
+}
+.logo small{
+  font-variation-settings:'wdth' 75;font-weight:500;font-size:.62rem;
+  letter-spacing:.28em;color:var(--azul-glaciar);
+}
+.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center}
+.nav-links a{
+  color:var(--gris-niebla);text-decoration:none;font-size:.88rem;font-weight:500;
+  transition:color .25s;
+}
+.nav-links a:hover{color:var(--blanco)}
+.nav-cta{
+  background:var(--azul-glaciar);color:var(--azul-abismo)!important;
+  padding:.55rem 1.15rem;border-radius:100px;font-weight:600!important;
+  transition:transform .25s,box-shadow .25s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(127,196,232,.35)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:.5rem}
+.burger span{display:block;width:22px;height:2px;background:var(--blanco);margin:5px 0;transition:.3s}
+ 
+/* ---------- HERO ---------- */
+.hero{
+  background:var(--azul-abismo);color:var(--blanco);
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;padding:7.5rem 0 0;
+}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{
+  font-size:clamp(2.6rem,7.2vw,5.4rem);
+  font-weight:700;max-width:13ch;
+  margin:1.4rem 0 1.6rem;color:var(--blanco);
+}
+.hero h1 em{font-style:normal;color:var(--azul-glaciar)}
+.hero p.lead{max-width:46ch;color:var(--gris-niebla);font-size:clamp(1rem,1.4vw,1.15rem)}
+.hero-actions{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 95;
+  font-weight:600;font-size:.92rem;text-decoration:none;
+  padding:.95rem 1.7rem;border-radius:100px;
+  transition:transform .25s,box-shadow .25s,background .25s;
+}
+.btn-primary{background:var(--azul-glaciar);color:var(--azul-abismo)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(127,196,232,.35)}
+.btn-ghost{border:1px solid var(--linea);color:var(--blanco)}
+.btn-ghost:hover{background:rgba(127,196,232,.08)}
+.hero-coords{
+  position:absolute;right:clamp(1rem,4vw,3rem);top:50%;transform:translateY(-50%) rotate(90deg);
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;
+  font-size:.68rem;letter-spacing:.5em;color:rgba(157,178,196,.45);
+  white-space:nowrap;z-index:1;
+}
+.ridge{
+  position:absolute;left:0;right:0;bottom:-2px;z-index:1;
+  width:100%;height:clamp(120px,22vw,260px);display:block;
+}
+.ridge path{stroke:var(--azul-glaciar)}
+.ridge .fill{fill:var(--bruma);stroke:none}
+@keyframes drawRidge{to{stroke-dashoffset:0}}
+.ridge .contour{
+  fill:none;stroke-width:1.2;opacity:.5;
+  stroke-dasharray:2400;stroke-dashoffset:2400;
+  animation:drawRidge 2.8s ease-out .3s forwards;
+}
+ 
+/* ---------- SECCIONES ---------- */
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.section-head{max-width:640px;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.section-head h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-top:1.1rem;font-weight:700}
+.section-head p{color:#5A7187;margin-top:1rem}
+ 
+/* Sobre mí */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.about-card{
+  background:var(--azul-abismo);border-radius:var(--radius);
+  aspect-ratio:4/5;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;color:var(--blanco);
+  box-shadow:0 24px 60px rgba(8,28,54,.18);
+}
+.about-card img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center top;display:block;
+}
+.about-card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,28,54,.85) 0%,rgba(8,28,54,.15) 40%,transparent 65%);
+}
+.about-card .tag{
+  position:relative;z-index:2;padding:1.6rem;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 80;
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--azul-glaciar);
+}
+.about h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:1.1rem 0 1.4rem;font-weight:700}
+.about p{color:#3D5366;margin-bottom:1.1rem}
+.creds{display:flex;gap:2.4rem;margin-top:2rem;flex-wrap:wrap}
+.cred strong{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 115;
+  font-size:1.7rem;font-weight:700;display:block;color:var(--azul-canal);
+}
+.cred span{font-size:.82rem;color:#5A7187}
+ 
+/* Servicios */
+.services{background:var(--azul-abismo);color:var(--blanco)}
+.services .section-head p{color:var(--gris-niebla)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc{
+  background:var(--azul-canal);border:1px solid var(--linea);
+  border-radius:var(--radius);padding:2rem 1.8rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:transform .3s,border-color .3s;
+}
+.svc:hover{transform:translateY(-5px);border-color:rgba(127,196,232,.55)}
+.svc .alt{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;
+  font-size:.66rem;letter-spacing:.26em;color:var(--azul-glaciar);text-transform:uppercase;
+}
+.svc h3{font-size:1.25rem;font-weight:600;color:var(--blanco)}
+.svc p{color:var(--gris-niebla);font-size:.93rem;flex:1}
+.svc a{color:var(--azul-glaciar);text-decoration:none;font-size:.88rem;font-weight:600}
+.svc a:hover{text-decoration:underline}
+ 
+/* Proceso */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:paso}
+.step{
+  background:var(--blanco);border-radius:var(--radius);padding:1.8rem 1.5rem;
+  border:1px solid #DCE7F0;counter-increment:paso;
+}
+.step::before{
+  content:"Etapa " counter(paso);
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;
+  font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--azul-glaciar);
+  display:block;margin-bottom:.9rem;
+}
+.step h3{font-size:1.05rem;font-weight:600;margin-bottom:.5rem;color:var(--azul-canal)}
+.step p{font-size:.88rem;color:#5A7187}
+ 
+/* Contacto / WhatsApp */
+.contact{background:var(--azul-abismo);color:var(--blanco);position:relative;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2.5rem,6vw,5rem);position:relative;z-index:2}
+.contact h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:1.1rem 0 1.2rem;font-weight:700}
+.contact .pitch{color:var(--gris-niebla);max-width:42ch}
+.contact-meta{margin-top:2.2rem;display:flex;flex-direction:column;gap:1rem;font-size:.92rem;color:var(--gris-niebla)}
+.contact-meta strong{color:var(--blanco);font-weight:600}
+form{
+  background:var(--azul-canal);border:1px solid var(--linea);
+  border-radius:var(--radius);padding:clamp(1.6rem,3vw,2.4rem);
+  display:flex;flex-direction:column;gap:1.1rem;
+}
+label{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 85;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--azul-glaciar);display:block;margin-bottom:.45rem;
+}
+input,select,textarea{
+  width:100%;background:rgba(8,28,54,.6);border:1px solid var(--linea);
+  border-radius:10px;padding:.85rem 1rem;color:var(--blanco);
+  font-family:inherit;font-size:.95rem;transition:border-color .25s;
+}
+input::placeholder,textarea::placeholder{color:#5F7A93}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-glaciar)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237FC4E8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+select option{color:var(--tinta);background:var(--blanco)}
+textarea{min-height:110px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.btn-wa{
+  border:0;cursor:pointer;justify-content:center;
+  background:#25D366;color:#06281a;font-size:1rem;
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.35)}
+.form-note{font-size:.78rem;color:#5F7A93;text-align:center}
+ 
+/* Footer */
+footer{background:#06152A;color:var(--gris-niebla);padding:2.6rem 0;font-size:.85rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.foot .coords{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;letter-spacing:.3em;font-size:.68rem;color:#42607D}
+ 
+/* Botón flotante WhatsApp */
+.wa-float{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;
+  width:56px;height:56px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(37,211,102,.45);
+  transition:transform .25s;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+ 
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+ 
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .svc-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-card{aspect-ratio:16/11;max-height:380px}
+  .about-card img{object-position:center 25%}
+  .hero-coords{display:none}
+}
+@media(max-width:680px){
+  .nav-links{
+    position:fixed;inset:68px 0 auto 0;background:var(--azul-abismo);
+    flex-direction:column;gap:0;padding:.5rem 0 1.2rem;
+    border-bottom:1px solid var(--linea);
+    display:none;align-items:flex-start;
+  }
+  .nav-links.open{display:flex}
+  .nav-links li{padding:.8rem clamp(1.25rem,5vw,3rem)}
+  .burger{display:block}
+  .steps{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio">LUCHO NUTRI <small>NUTRICIÓN 54.8°S</small></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Cómo trabajo</a></li>
+      <li><a class="nav-cta" href="#contacto">Agendar consulta</a></li>
+    </ul>
+  </div>
+</header>
+ 
+<!-- ======== HERO ======== -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <p class="eyebrow">Ushuaia · Tierra del Fuego · Argentina</p>
+    <h1>Nutrición deportiva en el <em>fin del mundo</em>.</h1>
+    <p class="lead">Planes de alimentación de precisión para corredores de trail, montañistas y deportistas que entrenan en el clima más exigente del país. Rendimiento medible, sin fórmulas genéricas.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contacto">Empezar mi plan</a>
+      <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+    </div>
+  </div>
+  <span class="hero-coords" aria-hidden="true">54°48′S — 68°18′O</span>
+  <svg class="ridge" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+    <path class="contour" d="M0,190 L120,150 L210,175 L330,95 L420,140 L540,60 L640,120 L760,40 L880,115 L990,75 L1110,140 L1230,90 L1330,130 L1440,100" />
+    <path class="contour" style="opacity:.25;animation-delay:.6s" d="M0,215 L150,185 L280,205 L400,150 L520,185 L660,130 L800,170 L940,125 L1080,175 L1220,140 L1440,165" />
+    <path class="fill" d="M0,240 L0,205 L150,178 L280,198 L400,145 L520,178 L660,124 L800,163 L940,120 L1080,168 L1220,134 L1440,158 L1440,240 Z" opacity=".08" style="fill:#7FC4E8"/>
+    <path class="fill" d="M0,240 L0,238 L1440,238 L1440,240 Z"/>
+  </svg>
+</section>
+ 
+<!-- ======== SOBRE MÍ ======== -->
+<section class="about" id="sobre-mi">
+  <div class="wrap about-grid">
+    <div class="about-card reveal">
+      <!-- FOTO DE PERFIL: reemplazá el src por la foto real del profesional -->
+      <img src="https://randomuser.me/api/portraits/men/32.jpg"
+           alt="Lic. Lucho Nutri, nutricionista deportivo"
+           width="400" height="500" loading="lazy"
+           onerror="this.style.display='none'">
+      <span class="tag">Lic. Lucho Nutri — Nutricionista Deportivo</span>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Sobre mí</p>
+      <h2>La ciencia de comer bien donde el clima no perdona.</h2>
+      <p>Soy el Lic. Lucho, nutricionista especializado en deporte y alto rendimiento. Trabajo con atletas fueguinos que entrenan entre viento, frío y desniveles: condiciones que cambian por completo los requerimientos energéticos del cuerpo.</p>
+      <p>Mi enfoque combina evaluación antropométrica, periodización nutricional según tu calendario de competencias y un seguimiento cercano por WhatsApp. Nada de dietas fotocopiadas: cada plan se construye sobre tus datos, tu deporte y tu vida real.</p>
+      <div class="creds">
+        <div class="cred"><strong>+10</strong><span>años de experiencia</span></div>
+        <div class="cred"><strong>+400</strong><span>deportistas asesorados</span></div>
+        <div class="cred"><strong>MN 0000</strong><span>matrícula nacional</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ======== SERVICIOS ======== -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Servicios</p>
+      <h2>Nutrición deportiva de precisión.</h2>
+      <p>Tres líneas de trabajo pensadas para quienes compiten, entrenan o se preparan para su primer gran desafío en la montaña.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="alt">Trail & Montaña</span>
+        <h3>Resistencia en terreno extremo</h3>
+        <p>Estrategias de carbohidratos, hidratación y suplementación para trail running, skimo y travesías largas. Incluye plan de carga previa y protocolo de carrera.</p>
+        <a href="#contacto">Consultar disponibilidad →</a>
+      </article>
+      <article class="svc reveal">
+        <span class="alt">Alto Rendimiento</span>
+        <h3>Periodización por temporada</h3>
+        <p>Plan anual alineado a tu calendario competitivo: fases de base, intensidad, puesta a punto y recuperación, con ajustes mensuales según tus mediciones.</p>
+        <a href="#contacto">Consultar disponibilidad →</a>
+      </article>
+      <article class="svc reveal">
+        <span class="alt">Composición Corporal</span>
+        <h3>Masa muscular y recomposición</h3>
+        <p>Evaluación antropométrica completa y plan progresivo para ganar músculo, optimizar peso de competencia o volver al deporte después de una lesión.</p>
+        <a href="#contacto">Consultar disponibilidad →</a>
+      </article>
+    </div>
+  </div>
+</section>
+ 
+<!-- ======== PROCESO ======== -->
+<section class="process" id="proceso">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Cómo trabajo</p>
+      <h2>Un método claro, de la primera consulta a la línea de llegada.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Evaluación inicial</h3>
+        <p>Historia deportiva, mediciones antropométricas y análisis de tu entrenamiento actual.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Plan personalizado</h3>
+        <p>Diseño tu plan según tu deporte, horarios, presupuesto y objetivos de temporada.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Seguimiento activo</h3>
+        <p>Controles quincenales y soporte directo por WhatsApp para ajustar sobre la marcha.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Día de competencia</h3>
+        <p>Protocolo específico de carga, hidratación y nutrición intra-esfuerzo para tu evento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ======== CONTACTO / WHATSAPP ======== -->
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Contacto</p>
+      <h2>Tu próxima temporada empieza con un mensaje.</h2>
+      <p class="pitch">Completá el formulario y el mensaje llega directo a mi WhatsApp. Te respondo personalmente dentro de las 24 horas hábiles para coordinar tu primera consulta.</p>
+      <div class="contact-meta">
+        <div><strong>Consultorio</strong> — Ushuaia, Tierra del Fuego</div>
+        <div><strong>Modalidad</strong> — Presencial y online (videollamada)</div>
+        <div><strong>Horarios</strong> — Lunes a viernes, 9 a 19 h</div>
+      </div>
+    </div>
+    <form id="waForm" class="reveal" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="nombre">Nombre y apellido</label>
+          <input type="text" id="nombre" required placeholder="Tu nombre" autocomplete="name">
+        </div>
+        <div>
+          <label for="deporte">Deporte o actividad</label>
+          <select id="deporte" required>
+            <option value="" disabled selected>Elegí una opción</option>
+            <option>Trail running</option>
+            <option>Running de calle</option>
+            <option>Montañismo / Trekking</option>
+            <option>Ciclismo / MTB</option>
+            <option>Gimnasio / Fuerza</option>
+            <option>Esquí / Snowboard</option>
+            <option>Otro</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="objetivo">Objetivo principal</label>
+        <select id="objetivo" required>
+          <option value="" disabled selected>¿Qué querés lograr?</option>
+          <option>Mejorar mi rendimiento</option>
+          <option>Prepararme para una competencia</option>
+          <option>Ganar masa muscular</option>
+          <option>Optimizar mi peso de competencia</option>
+          <option>Volver al deporte tras una lesión</option>
+        </select>
+      </div>
+      <div>
+        <label for="mensaje">Contame un poco más (opcional)</label>
+        <textarea id="mensaje" placeholder="Ej: corro 50 km por semana y tengo una carrera en octubre…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12a9.9 9.9 0 0 0 1.5 5.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .8-.2 1.5Z"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <p class="form-note">Al enviar, se abre WhatsApp con tu mensaje listo. No guardamos tus datos.</p>
+    </form>
+  </div>
+</section>
+ 
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Lic. Lucho Nutri · Nutricionista deportivo — MN 0000</span>
+    <span class="coords">USHUAIA · 54°48′S 68°18′O</span>
+  </div>
+</footer>
+ 
+<a class="wa-float" href="#" id="waFloat" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12a9.9 9.9 0 0 0 1.5 5.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .8-.2 1.5Z"/></svg>
+</a>
+ 
+<script>
+/* ============================================================
+   CONFIGURACIÓN — EDITÁ ESTA LÍNEA CON EL NÚMERO REAL
+   Formato: código de país + área + número, SIN +, espacios ni guiones.
+   Ejemplo Ushuaia: 5492901XXXXXX
+============================================================ */
+const WHATSAPP_NUMBER = "5492901000000";
+ 
+const abrirWhatsApp = (texto) =>
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+ 
+// Formulario → WhatsApp (con validación)
+document.getElementById("waForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.target;
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+ 
+  const nombre   = form.querySelector("#nombre").value.trim();
+  const deporte  = form.querySelector("#deporte").value;
+  const objetivo = form.querySelector("#objetivo").value;
+  const mensaje  = form.querySelector("#mensaje").value.trim();
+ 
+  let texto = `Hola! Soy ${nombre}. Practico ${deporte} y mi objetivo es: ${objetivo}.`;
+  if (mensaje) texto += `\n\nMás detalles: ${mensaje}`;
+  texto += `\n\n(Enviado desde la web)`;
+ 
+  abrirWhatsApp(texto);
+});
+ 
+// Botón flotante
+document.getElementById("waFloat").addEventListener("click", (e) => {
+  e.preventDefault();
+  abrirWhatsApp("Hola! Vi tu página web y quiero hacer una consulta sobre nutrición deportiva.");
+});
+ 
+// Menú móvil
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+menu.querySelectorAll("a").forEach(a =>
+  a.addEventListener("click", () => {
+    menu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  })
+);
+ 
+// Animación de aparición al hacer scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+}, { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
